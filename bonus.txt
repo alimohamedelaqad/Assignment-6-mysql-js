@@ -1,0 +1,12 @@
+LeetCode 1581: Customer Who Visited but Did Not Make Any Transactions
+
+SELECT v.customer_id, COUNT(v.visit_id) AS count_no_trans
+FROM Visits v
+LEFT JOIN Transactions t ON v.visit_id = t.visit_id
+WHERE t.transaction_id IS NULL
+GROUP BY v.customer_id;
+
+Explanation:
+- LEFT JOIN keeps every visit, even ones with no matching transaction.
+- WHERE t.transaction_id IS NULL filters down to only the visits that had no transaction.
+- GROUP BY customer_id, COUNT(visit_id) counts how many "no transaction" visits each customer had.
